@@ -1,0 +1,20 @@
+{
+  "name": "opencreatoros",
+  "version": "0.0.1",
+  "description": "Auditable, human-governed creator operations primitives",
+  "type": "module",
+  "private": true,
+  "license": "Apache-2.0",
+  "bin": {
+    "opencreatoros": "./bin/opencreatoros.js"
+  },
+  "scripts": {
+    "demo": "node examples/demo.js",
+    "demo:ci": "node examples/demo.js --decision approve",
+    "test": "node --test",
+    "check": "npm test && npm run demo:ci"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

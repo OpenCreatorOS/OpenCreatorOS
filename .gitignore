@@ -2,6 +2,9 @@
 .env
 .env.*
 !.env.example
+# OpenCreatorOS local runtime data
+/.opencreatoros/
+.opencreatoros-demo/
 secrets/
 tmp/
 work/
@@ -9,4 +12,3 @@ dist/
 node_modules/
 __pycache__/
 *.pyc
-

@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://opencreatoros.dev/schemas/content-task.schema.json",
+  "title": "OpenCreatorOS Content Task",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "created_at",
+    "automation_level",
+    "external_effect",
+    "modules",
+    "milestone",
+    "request_identity",
+    "content",
+    "quality_gates",
+    "decision_request"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "task_id": {
+      "type": "string",
+      "pattern": "^TASK-[0-9]{8}-[a-f0-9]{8}$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+    },
+    "automation_level": { "const": "A3" },
+    "external_effect": { "const": false },
+    "modules": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "milestone": { "const": "M0" },
+    "request_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["idempotency_key_hash", "normalized_input_hash"],
+      "properties": {
+        "idempotency_key_hash": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+          ]
+        },
+        "normalized_input_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "topic",
+        "audience",
+        "goal",
+        "language",
+        "format",
+        "deliverables"
+      ],
+      "properties": {
+        "topic": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "audience": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "goal": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "format": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "deliverables": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "quality_gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_list_required",
+        "reproducible_evidence_required",
+        "claim_review_required",
+        "human_approval_required"
+      ],
+      "properties": {
+        "source_list_required": { "type": "boolean" },
+        "reproducible_evidence_required": { "type": "boolean" },
+        "claim_review_required": { "type": "boolean" },
+        "human_approval_required": { "const": true }
+      }
+    },
+    "decision_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recommendation",
+        "default_without_response",
+        "deadline",
+        "options"
+      ],
+      "properties": {
+        "recommendation": { "const": "approve" },
+        "default_without_response": { "const": "pause" },
+        "deadline": { "type": "null" },
+        "options": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["decision", "label", "effect"],
+            "properties": {
+              "decision": { "enum": ["approve", "revise", "reject"] },
+              "label": { "type": "string", "minLength": 1 },
+              "effect": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

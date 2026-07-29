@@ -6,7 +6,72 @@ OpenCreatorOS 是一个开源、可审计的 AI 创作者运营系统实验。�
 
 当前阶段：`M0 / 项目章程与可行性验证`
 
-> 这是早期实验项目，目前尚未提供可用于生产环境的完整系统。
+> 这是早期实验项目。当前只提供无需账号和密钥的本地治理闭环，不适用于生产环境。
+
+## Quick Start
+
+要求：Node.js 20 或更高版本。首个闭环没有第三方依赖，不需要 `npm install`、平台账号、模型密钥或网络访问。
+
+```bash
+node --version
+npm run demo
+```
+
+`npm run demo` 会：
+
+1. 在系统临时目录创建隔离工作区；
+2. 把示例主题转换为结构化内容任务；
+3. 在终端展示完整决策包；
+4. 等待你输入 `approve`、`revise` 或 `reject`；
+5. 从追加式事件日志归约最终状态。
+
+预期的关键状态变化：
+
+```text
+WAITING_HUMAN
+→ APPROVED / REVISION_REQUESTED / REJECTED
+```
+
+也可以直接使用 CLI：
+
+```bash
+node ./bin/opencreatoros.js create \
+  --topic "AI 如何运营一个技术账号？" \
+  --idempotency-key "first-topic" \
+  --workspace .
+
+node ./bin/opencreatoros.js decide TASK-YYYYMMDD-xxxxxxxx \
+  --decision approve \
+  --workspace .
+
+node ./bin/opencreatoros.js status TASK-YYYYMMDD-xxxxxxxx \
+  --workspace .
+```
+
+创建命令会打印实际任务 ID 和决策包路径。复制该任务 ID 到后续命令即可。
+
+## 当前闭环
+
+```text
+内容主题
+→ 不可变任务定义
+→ 人工决策包
+→ 显式人工决定
+→ 追加式 JSONL 审计事件
+→ 从事件归约状态
+```
+
+设计保证：
+
+- 不回复时保持 `WAITING_HUMAN`，不自动执行；
+- `task.json` 和决策请求创建后保持不可变；
+- `events.jsonl` 是状态的唯一事实源；
+- 相同创建幂等键只保存 SHA-256 哈希；
+- 重复相同决定不会产生重复事件；
+- 冲突决定和损坏日志会明确报错；
+- 没有遥测，也不会发起网络请求。
+
+本地运行数据使用明文文件，可能包含未发布主题和审核理由。系统把它们统一保存在所选工作区下的 `.opencreatoros/`，并仅为这个专属目录追加 Git 忽略规则；请把它视为私有数据。
 
 ## 为什么做这个项目
 
@@ -50,6 +115,7 @@ AI 可以快速生成内容和局部优化指标，但这不代表内容有人�
 - [七模块架构](docs/ARCHITECTURE.md)
 - [路线图](docs/ROADMAP.md)
 - [人工介入与决策治理](docs/HUMAN_IN_THE_LOOP.md)
+- [首个本地闭环设计](docs/LOCAL_GOVERNANCE_LOOP.md)
 - [贡献指南](CONTRIBUTING.md)
 
 ## 许可证

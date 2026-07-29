@@ -105,10 +105,12 @@
 ```text
 OPEN
 → WAITING_HUMAN
-→ APPROVED / REJECTED
+→ APPROVED / REVISION_REQUESTED / REJECTED
 → EXECUTED
 → VERIFIED
 → CLOSED
 ```
+
+`REVISION_REQUESTED` 表示本轮审核要求修改；在实现重新提交命令以前，它是终止当前闭环的明确结果，不等同于任务已经执行或完成。
 
 阻塞解除后，必须记录由谁、何时、以何种方式完成了认证或批准。日志不得保存密码、验证码、访问令牌或身份证明原文。
