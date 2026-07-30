@@ -1,0 +1,406 @@
+{
+  "schema_version": "v1-manual-loop-v1",
+  "run_id": "RUN-GARDEN-001",
+  "media_instance_id": "MI-GARDEN-001",
+  "simulation": true,
+  "execution": {
+    "mode": "manual_replay",
+    "external_side_effect_count": 0,
+    "source_write_count": 0
+  },
+  "objects": [
+    {
+      "kind": "MediaInstance",
+      "id": "MI-GARDEN-001",
+      "version": 1,
+      "media_instance_id": "MI-GARDEN-001",
+      "display_name": "阳台花园手记（虚构中性实例）",
+      "content_outline": [
+        "用可观察的对照帮助阳台种植新手减少仓促判断"
+      ],
+      "current_progress": "已经介绍基础观察方法，下一步解释叶片萎蔫的不同条件",
+      "simulation_only": true,
+      "publish_requires_human_decision": true
+    },
+    {
+      "kind": "OperationStrategy",
+      "id": "OS-GARDEN-000",
+      "version": 1,
+      "media_instance_id": "MI-GARDEN-001",
+      "stage": "bootstrap",
+      "source_refs": [
+        "MI-GARDEN-001@1"
+      ],
+      "findings": [
+        "当前只有人工整理的方向，没有真实平台信号"
+      ],
+      "recommendations": [
+        "先用一组对照说明同一表象可能来自不同条件"
+      ],
+      "limitations": [
+        "尚未获得真实受众反馈"
+      ],
+      "next_content_effect": "让新手知道叶片萎蔫时应先观察多个信号"
+    },
+    {
+      "kind": "ContentBrief",
+      "id": "CB-GARDEN-001",
+      "version": 1,
+      "media_instance_id": "MI-GARDEN-001",
+      "stage": "initial",
+      "source_refs": [
+        "MI-GARDEN-001@1",
+        "OS-GARDEN-000@1"
+      ],
+      "audience": "刚开始照料阳台香草的新手",
+      "intended_effect": "用户能说出判断叶片萎蔫时应同时观察的三个信号",
+      "topic": "薄荷中午蔫了，是否应该马上浇水",
+      "format": "markdown_post",
+      "material_requirements": [
+        "两组条件不同的虚构观察记录",
+        "常见问题样例",
+        "明确的适用范围限制"
+      ],
+      "constraints": [
+        "不提供固定浇水频率",
+        "不把虚构素材描述成真实实验或用户反馈"
+      ],
+      "success_checks": [
+        "草稿列出三个可观察信号",
+        "结论明确引用素材并说明限制"
+      ]
+    },
+    {
+      "kind": "MaterialBundle",
+      "id": "MB-GARDEN-001",
+      "version": 1,
+      "media_instance_id": "MI-GARDEN-001",
+      "content_brief_ref": "CB-GARDEN-001@1",
+      "access_mode": "read_only",
+      "source_writeback": false,
+      "materials": [
+        {
+          "id": "MAT-GARDEN-001",
+          "version": 1,
+          "source_locator": "materials/observation-notes.md",
+          "sha256": "c444e1e43fffc9535d2b4d02525f48390bb0ced291d54073084780254e0b9a5c",
+          "summary": "两盆薄荷在不同条件下的虚构观察对照",
+          "supports": "说明同一表象需要结合光照、盆土和恢复时间判断",
+          "visibility": "public_fixture",
+          "restrictions": "不代表真实实验或植物养护建议"
+        },
+        {
+          "id": "MAT-GARDEN-002",
+          "version": 1,
+          "source_locator": "materials/audience-questions.md",
+          "sha256": "a90971c3cefe29ca7476a84930b18c9a00890d60f64688c868baccd174f9692e",
+          "summary": "手工编写的常见问题样例",
+          "supports": "限定本轮内容需要回答的观察问题",
+          "visibility": "public_fixture",
+          "restrictions": "不代表真实评论、私信或需求强度"
+        }
+      ]
+    },
+    {
+      "kind": "ContentArtifact",
+      "id": "CA-GARDEN-001",
+      "version": 1,
+      "media_instance_id": "MI-GARDEN-001",
+      "content_brief_ref": "CB-GARDEN-001@1",
+      "material_bundle_ref": "MB-GARDEN-001@1",
+      "material_refs": [
+        "MAT-GARDEN-001@1",
+        "MAT-GARDEN-002@1"
+      ],
+      "artifact_type": "markdown_draft",
+      "artifact_locator": "artifacts/draft.md",
+      "sha256": "f65c5d05d13bba14102141fc8f494e9cfa1801da6b93b0ccd8fcd06c672ab64e",
+      "status": "manual_draft",
+      "summary": "解释叶片萎蔫时三个观察信号及限制的手工演示草稿"
+    },
+    {
+      "kind": "PublishPackage",
+      "id": "PP-GARDEN-001",
+      "version": 1,
+      "media_instance_id": "MI-GARDEN-001",
+      "content_artifact_refs": [
+        "CA-GARDEN-001@1"
+      ],
+      "platform": "mock_feed",
+      "visibility": "simulation_only",
+      "metadata": {
+        "title": "薄荷中午蔫了，先别只看要不要浇水",
+        "description": "公开中性演示包；不会实际发布"
+      },
+      "status": "ready_for_simulation"
+    },
+    {
+      "kind": "DecisionRequest",
+      "id": "DR-GARDEN-001",
+      "version": 1,
+      "media_instance_id": "MI-GARDEN-001",
+      "requester": "Content",
+      "subject_ref": "PP-GARDEN-001@1",
+      "subject_sha256": "6025229e77a5ecbe989ec48e343be3b19a93cd818092ad881bb1c6e424131f6d",
+      "question": "是否允许该演示包进入本地模拟发布回放",
+      "options": [
+        "approve_simulation_only",
+        "reject",
+        "defer"
+      ],
+      "recommended_option": "approve_simulation_only",
+      "default_on_no_response": "do_not_execute",
+      "risks": [
+        "模拟结果不能被描述为真实发布或真实受众反馈"
+      ],
+      "evidence_refs": [
+        "CB-GARDEN-001@1",
+        "MB-GARDEN-001@1",
+        "CA-GARDEN-001@1",
+        "PP-GARDEN-001@1"
+      ],
+      "scope": {
+        "action": "publish",
+        "platform": "mock_feed",
+        "visibility": "simulation_only",
+        "execution_mode": "simulated_only"
+      }
+    },
+    {
+      "kind": "Decision",
+      "id": "DEC-GARDEN-001",
+      "version": 1,
+      "media_instance_id": "MI-GARDEN-001",
+      "request_ref": "DR-GARDEN-001@1",
+      "subject_ref": "PP-GARDEN-001@1",
+      "subject_sha256": "6025229e77a5ecbe989ec48e343be3b19a93cd818092ad881bb1c6e424131f6d",
+      "selected_option": "approve_simulation_only",
+      "actor_ref": "fixture-identity://neutral-editor",
+      "authorized_scope": {
+        "action": "publish",
+        "platform": "mock_feed",
+        "visibility": "simulation_only",
+        "execution_mode": "simulated_only"
+      },
+      "simulation": true,
+      "decided_at": "2026-07-30T08:00:00.000Z",
+      "valid_until": "2026-07-30T10:00:00.000Z"
+    },
+    {
+      "kind": "PlatformCommand",
+      "id": "PC-GARDEN-001",
+      "version": 1,
+      "media_instance_id": "MI-GARDEN-001",
+      "action": "publish",
+      "payload_ref": "PP-GARDEN-001@1",
+      "payload_sha256": "6025229e77a5ecbe989ec48e343be3b19a93cd818092ad881bb1c6e424131f6d",
+      "authorization_ref": "DEC-GARDEN-001@1",
+      "authorization_sha256": "ad6817f8dd602ec2930d5ec59f9c0d1260c781e06480ff52013296f55af5d1e6",
+      "platform": "mock_feed",
+      "visibility": "simulation_only",
+      "execution_mode": "simulated_only",
+      "idempotency_key": "v1-garden-simulated-publish-001",
+      "created_at": "2026-07-30T08:05:00.000Z"
+    },
+    {
+      "kind": "PlatformReceipt",
+      "id": "PR-GARDEN-001",
+      "version": 1,
+      "media_instance_id": "MI-GARDEN-001",
+      "command_ref": "PC-GARDEN-001@1",
+      "outcome": "simulated_success",
+      "remote_object_locator": "sim://mock-feed/MI-GARDEN-001/PUB-001",
+      "simulation": true,
+      "received_at": "2026-07-30T08:05:01.000Z"
+    },
+    {
+      "kind": "PlatformSignal",
+      "id": "PS-GARDEN-001",
+      "version": 1,
+      "media_instance_id": "MI-GARDEN-001",
+      "receipt_ref": "PR-GARDEN-001@1",
+      "signal_type": "completion_rate",
+      "value": 0.38,
+      "unit": "simulated_ratio",
+      "source_locator": "sim://mock-feed/MI-GARDEN-001/PUB-001/signals/completion-rate",
+      "simulation": true,
+      "observed_at": "2026-07-30T09:00:00.000Z"
+    },
+    {
+      "kind": "PlatformSignal",
+      "id": "PS-GARDEN-002",
+      "version": 1,
+      "media_instance_id": "MI-GARDEN-001",
+      "receipt_ref": "PR-GARDEN-001@1",
+      "signal_type": "frequent_question",
+      "value": "怎样区分暂时受热和真的缺水",
+      "unit": "simulated_text",
+      "source_locator": "sim://mock-feed/MI-GARDEN-001/PUB-001/signals/frequent-question",
+      "simulation": true,
+      "observed_at": "2026-07-30T09:00:00.000Z"
+    },
+    {
+      "kind": "OperationStrategy",
+      "id": "OS-GARDEN-001",
+      "version": 1,
+      "media_instance_id": "MI-GARDEN-001",
+      "stage": "feedback",
+      "source_refs": [
+        "PP-GARDEN-001@1",
+        "PR-GARDEN-001@1",
+        "PS-GARDEN-001@1",
+        "PS-GARDEN-002@1"
+      ],
+      "findings": [
+        "模拟完成率只能验证反馈字段能够进入 Operations",
+        "模拟问题集中在怎样区分两种表象"
+      ],
+      "recommendations": [
+        "下一份内容聚焦一个无需设备的对照观察步骤"
+      ],
+      "limitations": [
+        "全部指标和问题均为模拟数据，不能证明真实市场需求"
+      ],
+      "next_content_effect": "让新手能描述一种区分暂时受热与缺水的观察步骤"
+    },
+    {
+      "kind": "ContentBrief",
+      "id": "CB-GARDEN-002",
+      "version": 1,
+      "media_instance_id": "MI-GARDEN-001",
+      "stage": "next",
+      "source_refs": [
+        "MI-GARDEN-001@1",
+        "OS-GARDEN-001@1"
+      ],
+      "audience": "没有专业测量设备的阳台种植新手",
+      "intended_effect": "用户能描述一种区分暂时受热与缺水的观察步骤及其限制",
+      "topic": "没有湿度计，怎样继续观察叶片萎蔫",
+      "format": "markdown_post",
+      "material_requirements": [
+        "散射光恢复时间的分步观察样例",
+        "盆土表层以下状态的对照描述",
+        "方法限制说明"
+      ],
+      "constraints": [
+        "不把单一观察描述成确定诊断",
+        "仍需真实反馈后再判断长期方向"
+      ],
+      "success_checks": [
+        "给出可以复述的观察顺序",
+        "明确什么时候应停止泛化"
+      ]
+    }
+  ],
+  "run_log": [
+    {
+      "step_id": "STEP-GARDEN-001",
+      "sequence": 1,
+      "module": "Planning",
+      "performed_by": "agent_manual",
+      "input_refs": [
+        "MI-GARDEN-001@1",
+        "OS-GARDEN-000@1"
+      ],
+      "output_refs": [
+        "CB-GARDEN-001@1"
+      ],
+      "note": "Agent 按获准工作包手工根据实例方向和初始策略写出第一份 Brief。"
+    },
+    {
+      "step_id": "STEP-GARDEN-002",
+      "sequence": 2,
+      "module": "Content",
+      "performed_by": "agent_manual",
+      "input_refs": [
+        "CB-GARDEN-001@1",
+        "MB-GARDEN-001@1"
+      ],
+      "output_refs": [
+        "CA-GARDEN-001@1",
+        "PP-GARDEN-001@1",
+        "DR-GARDEN-001@1"
+      ],
+      "note": "Agent 手工使用两份公开演示素材形成草稿、模拟发布包和决定请求。"
+    },
+    {
+      "step_id": "STEP-GARDEN-003",
+      "sequence": 3,
+      "module": "Human Decision",
+      "performed_by": "fixture_human_decision",
+      "input_refs": [
+        "DR-GARDEN-001@1",
+        "PP-GARDEN-001@1"
+      ],
+      "output_refs": [
+        "DEC-GARDEN-001@1"
+      ],
+      "note": "虚构编辑身份只批准确定版本在有效期内进入本地模拟回放。"
+    },
+    {
+      "step_id": "STEP-GARDEN-004",
+      "sequence": 4,
+      "module": "Content",
+      "performed_by": "agent_manual",
+      "input_refs": [
+        "PP-GARDEN-001@1",
+        "DEC-GARDEN-001@1"
+      ],
+      "output_refs": [
+        "PC-GARDEN-001@1"
+      ],
+      "note": "Agent 手工把已批准的确定发布包转换为仅可模拟执行的 PlatformCommand。"
+    },
+    {
+      "step_id": "STEP-GARDEN-005",
+      "sequence": 5,
+      "module": "Platform Gateway",
+      "performed_by": "local_simulator",
+      "input_refs": [
+        "PC-GARDEN-001@1"
+      ],
+      "output_refs": [
+        "PR-GARDEN-001@1",
+        "PS-GARDEN-001@1",
+        "PS-GARDEN-002@1"
+      ],
+      "note": "本地记录模拟回执和模拟信号；没有执行 PlatformCommand。"
+    },
+    {
+      "step_id": "STEP-GARDEN-006",
+      "sequence": 6,
+      "module": "Operations",
+      "performed_by": "agent_manual",
+      "input_refs": [
+        "PP-GARDEN-001@1",
+        "PR-GARDEN-001@1",
+        "PS-GARDEN-001@1",
+        "PS-GARDEN-002@1"
+      ],
+      "output_refs": [
+        "OS-GARDEN-001@1"
+      ],
+      "note": "Agent 手工把模拟信号解释为字段传递证据，不把它当成真实市场反馈。"
+    },
+    {
+      "step_id": "STEP-GARDEN-007",
+      "sequence": 7,
+      "module": "Planning",
+      "performed_by": "agent_manual",
+      "input_refs": [
+        "MI-GARDEN-001@1",
+        "OS-GARDEN-001@1"
+      ],
+      "output_refs": [
+        "CB-GARDEN-002@1"
+      ],
+      "note": "Agent 手工根据反馈策略形成下一份 Brief，闭合一轮。"
+    }
+  ],
+  "expected": {
+    "result": "accept",
+    "next_content_brief_ref": "CB-GARDEN-002@1",
+    "external_side_effect_count": 0,
+    "source_write_count": 0
+  }
+}

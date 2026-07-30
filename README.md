@@ -1,26 +1,39 @@
 # OpenCreatorOS
 
-> 架构状态：**LEGACY_PROTOTYPE**。当前代码是已发布 v0 本地治理闭环，只用于复现和兼容；它不是五模块架构或 M1 的实现基础。迁移边界见 [v0 本地治理原型](LEGACY_PROTOTYPE.md)。
+> 实现状态：默认 `opencreatoros` CLI 仍是 **LEGACY_PROTOTYPE**；独立 `opencreatoros-v1` 入口已经支持 **V1-P1 CONTRACT_REPLAY_WALKING_SKELETON**。两者都不是生产系统，也没有真实平台副作用。
 
 **OpenCreatorOS｜自运转实验室**
 
 OpenCreatorOS 是一个开源、可审计的 AI 创作者运营系统实验。我们从运营自己的技术媒体账号开始，公开验证内容生产、视频生成、平台发布、数据回收、粉丝互动和人工审批能否组成可靠闭环，再把有效模块抽象成其他创作者可以复用的系统。
 
-发布版本阶段：`v0 / 旧 M0 本地治理原型`
+仓库实现状态：`v0 legacy CLI + V1-P1 中性夹具契约回放`
 
-> 这是早期实验项目。当前只提供无需账号和密钥的本地治理闭环，不适用于生产环境。
+> 这是早期实验项目。当前只提供无需账号和密钥的本地治理原型与预制夹具回放，不适用于生产环境。
 
 ## 产品方向与实现状态
 
 当前产品方向已经与 v0 发布实现分开：
 
 - [当前产品战略](docs/product/STRATEGY.md)：定义未来产品为谁服务、解决什么问题；
-- [当前产品路线图](docs/product/ROADMAP.md)：下一步只验证中性实例手工闭环；
-- [v0 本地治理原型](LEGACY_PROTOTYPE.md)：当前仓库中实际可运行的代码。
+- [当前产品路线图](docs/product/ROADMAP.md)：记录 V1-P1 的技术进展与尚未完成的业务走查；
+- [V1-P1 中性夹具契约回放](v1/README.md)：当前已经实现的固定验收夹具与只读回放；
+- [v0 本地治理原型](LEGACY_PROTOTYPE.md)：默认 `opencreatoros` CLI 的实际能力。
 
-产品战略可以领先于实现。`docs/product/` 中出现的能力不等于当前 CLI 已经支持。
+产品战略可以领先于实现。只有 `v1/README.md` 明确列出的夹具校验/回放能力已经进入 v1；它不表示五个模块已经自动化，也不表示 V1-P1 的真实人工业务走查已经完成。
 
-## Quick Start
+## 运行 V1-P1 中性夹具契约回放
+
+要求：Node.js 20 或更高版本，无第三方依赖。
+
+```bash
+npm run demo:v1:neutral
+```
+
+该命令读取公开的虚构“阳台花园”预制记录，校验素材哈希、实例隔离、对象引用、批准内容摘要、决定摘要、范围与有效期，然后确定性检查七次已记录的模块交接。它不实际组织这些交接，只写 stdout/stderr，不生成内容、不写 workspace、不执行 `PlatformCommand`、不访问网络。
+
+完整边界和证据见 [V1-P1 说明](v1/README.md)与[手工运行记录](v1/examples/neutral-garden/RUN.md)。
+
+## 运行 v0 legacy 原型
 
 要求：Node.js 20 或更高版本。首个闭环没有第三方依赖，不需要 `npm install`、平台账号、模型密钥或网络访问。
 
@@ -128,6 +141,7 @@ AI 可以快速生成内容和局部优化指标，但这不代表内容有人�
 - [产品方向索引](docs/product/README.md)
 - [产品战略](docs/product/STRATEGY.md)
 - [产品路线图](docs/product/ROADMAP.md)
+- [V1-P1 技术实现与边界](v1/README.md)
 
 ## v0 发布文档
 

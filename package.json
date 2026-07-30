@@ -3,17 +3,21 @@
   "version": "0.0.1",
   "description": "Auditable, human-governed creator operations primitives",
   "architectureStatus": "legacy-prototype",
+  "v1Status": "contract-replay-walking-skeleton",
   "type": "module",
   "private": true,
   "license": "Apache-2.0",
   "bin": {
-    "opencreatoros": "./bin/opencreatoros.js"
+    "opencreatoros": "./bin/opencreatoros.js",
+    "opencreatoros-v1": "./bin/opencreatoros-v1.js"
   },
   "scripts": {
     "demo": "node examples/demo.js",
     "demo:ci": "node examples/demo.js --decision approve",
+    "demo:v1:neutral": "node ./bin/opencreatoros-v1.js replay ./v1/examples/neutral-garden/manual-run.json --json",
     "test": "node --test",
-    "check": "npm test && npm run demo:ci"
+    "test:v1": "node --test v1/test/*.test.js",
+    "check": "npm test && npm run demo:ci && npm run demo:v1:neutral"
   },
   "engines": {
     "node": ">=20"
