@@ -12,6 +12,8 @@
 ## 权威文件
 
 - [产品战略](STRATEGY.md)：产品服务对象、价值、战略触发和优先级规则；
-- [产品路线图](ROADMAP.md)：产品验证顺序、当前阶段和完成条件。
+- [产品路线图](ROADMAP.md)：产品验证顺序、当前阶段和完成条件；
+- [仓库协作](REPOSITORY_COLLABORATION.md)：产品需求晋升、实例采用和双仓边界；
+- [决策 0001](../decisions/0001-product-and-instance-strategy-authority.md)：本次战略权威拆分的背景、决定与后果。
 
 具体自媒体账号的定位、内容大纲、运营节奏、平台数据和采用决定不属于本目录。它们由各自隔离的 `MediaInstance` 管理。
