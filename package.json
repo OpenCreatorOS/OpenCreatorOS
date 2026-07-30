@@ -2,6 +2,7 @@
   "name": "opencreatoros",
   "version": "0.0.1",
   "description": "Auditable, human-governed creator operations primitives",
+  "architectureStatus": "legacy-prototype",
   "type": "module",
   "private": true,
   "license": "Apache-2.0",

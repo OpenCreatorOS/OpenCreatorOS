@@ -1,5 +1,7 @@
 # 项目章程
 
+> 架构状态：**LEGACY_PROTOTYPE**。本文对应已发布 v0 阶段，不再定义后续五模块实现。
+
 ## 品牌
 
 - 主品牌：`OpenCreatorOS`
