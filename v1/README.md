@@ -1,24 +1,28 @@
 # V1-P1 技术底座：中性夹具契约回放
 
-> 实现状态：**CONTRACT_REPLAY_WALKING_SKELETON**。固定 CLI 只实现夹具的只读校验与确定性回放；仓库另已记录首次真实参与者中性走查，但尚未自动化任何模块。
+> 实现状态：**CONTRACT_REPLAY_WALKING_SKELETON**。固定 CLI 只实现夹具的只读校验与确定性回放；V1-P1 的两次真实参与者中性走查已完成，但尚未自动化任何模块。
 
 本实现是 `neutral-garden` 场景专用的验收工具，不是五模块通用核心。
 它有意固定 14 个对象、七次记录性交接、虚构编辑身份、`mock_feed`
 和两阶段 Strategy，用来暴露对象缺口与安全边界；这些夹具细节不能直接
 升级为后续产品契约。
 
-## 真实走查进展
+## 真实走查结论
 
 [`walkthroughs/WT-DESK-001`](walkthroughs/WT-DESK-001/RESULT.md) 已由真实
 参与者阅读 `DecisionRequest` 并批准确定内容包只进入本地模拟，随后形成
 模拟回执、模拟信号、`OperationStrategy` 和下一份 `ContentBrief`。
 
-本轮同时发现：
+首次走查同时发现：
 
-- Content 开始前没有先形成确定的 `MaterialBundle`，这是下次走查必须修正
-  的交接缺口；
+- Content 开始前没有先形成确定的 `MaterialBundle`；
 - 运行中的 `Human Decision` 与走查后的产品开发评审曾被混用，两者必须
   分开。
+
+[`walkthroughs/WT-TRAVEL-001`](walkthroughs/WT-TRAVEL-001/RESULT.md) 随后
+在 Content 开始前冻结只读、带哈希的 `MaterialBundle`，完成真实
+`Human Decision`、模拟 Gateway、Operations 和下一轮 Planning，验证了修正
+后的交接顺序。V1-P1 因此完成；这不表示模块已自动化或自有实例已经采用。
 
 走查的依赖顺序和两层人工责任见
 [`walkthroughs/README.md`](walkthroughs/README.md)。

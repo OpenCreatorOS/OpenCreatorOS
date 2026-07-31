@@ -26,9 +26,8 @@
 
 ## V1-P1：中性实例手工闭环
 
-状态：**进行中，进入收口修正**。技术 Walking Skeleton 和首次真实参与者
-中性走查已完成；走查发现 Content 前缺少确定 `MaterialBundle` 交接，
-需要修正并验证后再关闭 V1-P1。
+状态：**已完成（2026-07-31）**。技术 Walking Skeleton、首次真实参与者
+中性走查和 `MaterialBundle` 前置修正走查均已完成。
 
 选择一个与 OpenCreatorOS 自身无关的测试自媒体，手工完成：
 
@@ -59,24 +58,29 @@
 - [`v1/test/`](../../v1/test/)：正常回放、跨实例、断裂引用、过期/错版本授权、真实副作用和无写入反例；
 - `npm run demo:v1:neutral`：可重复的确定性回放入口。
 
-首次真实参与者走查证据：
+真实参与者走查证据：
 
 - [`v1/walkthroughs/WT-DESK-001/WORKLOG.md`](../../v1/walkthroughs/WT-DESK-001/WORKLOG.md)：Planning、Content、真实 Human Decision、模拟 Gateway、Operations 和下一轮 Planning 的实际时间线；
 - [`v1/walkthroughs/WT-DESK-001/DECISION.md`](../../v1/walkthroughs/WT-DESK-001/DECISION.md)：真实参与者对确定内容包作出的 `approve_simulation_only`；
 - [`v1/walkthroughs/WT-DESK-001/RESULT.md`](../../v1/walkthroughs/WT-DESK-001/RESULT.md)：产品开发复盘、契约保留/修改结论和明确不泛化的夹具细节；
+- [`v1/walkthroughs/WT-TRAVEL-001/MATERIAL_BUNDLE.md`](../../v1/walkthroughs/WT-TRAVEL-001/MATERIAL_BUNDLE.md)：在 Content 开始前冻结的只读素材包、版本和文件哈希；
+- [`v1/walkthroughs/WT-TRAVEL-001/DECISION.md`](../../v1/walkthroughs/WT-TRAVEL-001/DECISION.md)：真实参与者对绑定素材包与内容包的本地模拟决定；
+- [`v1/walkthroughs/WT-TRAVEL-001/RESULT.md`](../../v1/walkthroughs/WT-TRAVEL-001/RESULT.md)：修正顺序验证、空理由原样记录和 V1-P1 出口判断；
 - [`v1/walkthroughs/README.md`](../../v1/walkthroughs/README.md)：修正后的走查顺序与运行/开发责任边界。
 
 预制夹具仍只证明 Agent 构造的记录能够通过固定验收工具。虚构编辑身份、
 模拟回执和模拟信号不能被称为真实人工审核、真实业务闭环、真实发布或真实
-运营反馈。首次真实走查证明人能参与确定范围的模拟闭环，但不证明内容效果
-或真实运营反馈。
+运营反馈。两次真实走查证明人能参与确定范围的模拟闭环，并验证
+`ContentBrief → MaterialBundle → Content` 顺序，但不证明内容效果或真实
+运营反馈。
 
-走查暴露了两个产品结论：`MaterialBundle` 必须在 Content 开始前冻结；
-运行时 `Human Decision` 不能被复用于产品开发复盘或里程碑审批。
+V1-P1 固定两个产品结论：`MaterialBundle` 必须在 Content 开始前冻结；
+运行时 `Human Decision` 不能被复用于产品开发复盘或里程碑审批。具体主题、
+模拟指标、对象数量和空理由处理不自动升级为通用契约。
 
 ## V1-P2：接入第一个真实设计伙伴
 
-状态：**候选；须等待 V1-P1 出口**。
+状态：**候选；V1-P1 出口已满足，等待真实设计伙伴 Adoption Decision**。
 
 以 V1-P1 真实走查确认的最小对象关系为基线，由 OpenCreatorOS 自有实例自行决定是否采用产品版本，并通过只读项目素材适配器提供 `MaterialBundle`。固定夹具中的对象数量、步骤、actor 和 `mock_feed` 细节不自动成为通用契约。
 
@@ -109,12 +113,13 @@ PlatformSignal
 
 ## 当前产品下一步
 
-当前只收口 V1-P1，不进入 V1-P2：
+V1-P1 已收口。当前不自动进入 V1-P2：
 
-1. 固定首次真实走查证据，不事后补写本轮缺失的 `MaterialBundle`；
-2. 下一次目标走查必须在 Content 开始前形成只读、带哈希的 `MaterialBundle`；
-3. 下一次若自然出现 `revise` 或 `defer`，记录其信息需求；不为了覆盖分支伪造人的决定；
-4. 验证修正后的交接顺序后关闭 V1-P1；
-5. 关闭 V1-P1 后，才由真实设计伙伴通过 Adoption Decision 决定是否进入 V1-P2。
+1. 固定两次真实走查和 V1-P1 完成提交；
+2. 保持 `opencreatoros-v1` 为中性只读契约回放，不为自有实例加核心分支；
+3. 由候选设计伙伴在自己的实例侧作 `Adoption Decision`，可以采用、推迟或拒绝；
+4. 只有采用后，才通过只读适配器提供该实例的 `MaterialBundle`；
+5. 下一次若自然出现 `revise` 或 `defer`，记录其信息需求，不为了覆盖分支伪造人的决定。
 
-在 V1-P1 收口和后续 Adoption Decision 之前，不读取 OpenCreatorOS 自有实例、不启动真实平台、自动发布、数据仓库或完整编排系统。
+在后续 Adoption Decision 之前，不读取任何候选实例素材；无论是否采用，都不
+自动启动真实平台、自动发布、数据仓库或完整编排系统。
