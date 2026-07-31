@@ -1,11 +1,27 @@
 # V1-P1 技术底座：中性夹具契约回放
 
-> 实现状态：**CONTRACT_REPLAY_WALKING_SKELETON**。本目录实现固定验收夹具的只读校验与确定性回放，不表示 V1-P1 的真实人工业务走查已经完成。
+> 实现状态：**CONTRACT_REPLAY_WALKING_SKELETON**。固定 CLI 只实现夹具的只读校验与确定性回放；仓库另已记录首次真实参与者中性走查，但尚未自动化任何模块。
 
 本实现是 `neutral-garden` 场景专用的验收工具，不是五模块通用核心。
 它有意固定 14 个对象、七次记录性交接、虚构编辑身份、`mock_feed`
 和两阶段 Strategy，用来暴露对象缺口与安全边界；这些夹具细节不能直接
 升级为后续产品契约。
+
+## 真实走查进展
+
+[`walkthroughs/WT-DESK-001`](walkthroughs/WT-DESK-001/RESULT.md) 已由真实
+参与者阅读 `DecisionRequest` 并批准确定内容包只进入本地模拟，随后形成
+模拟回执、模拟信号、`OperationStrategy` 和下一份 `ContentBrief`。
+
+本轮同时发现：
+
+- Content 开始前没有先形成确定的 `MaterialBundle`，这是下次走查必须修正
+  的交接缺口；
+- 运行中的 `Human Decision` 与走查后的产品开发评审曾被混用，两者必须
+  分开。
+
+走查的依赖顺序和两层人工责任见
+[`walkthroughs/README.md`](walkthroughs/README.md)。
 
 ## 能做什么
 
@@ -21,7 +37,7 @@
 
 - 不生成 `ContentBrief`、内容或运营策略；
 - 不实际执行 Planning、Content、Operations 或人工交接；
-- 不收集真实参与者的判断、耗时、歧义或介入点；
+- 固定 CLI 本身不收集真实参与者的判断、耗时、歧义或介入点；
 - 不执行记录中的 `PlatformCommand`；
 - 不访问网络、真实平台、私有仓库或账号数据；
 - 不创建 workspace、数据库、事件存储或工作流；
