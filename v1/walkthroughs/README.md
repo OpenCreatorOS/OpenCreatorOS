@@ -40,3 +40,7 @@ MediaInstance + 当前进度 + OperationStrategy
 - [`WT-DESK-001`](WT-DESK-001/RESULT.md)：首次真实参与者中性走查；业务
   闭环完成，发现 Content 前缺少 `MaterialBundle` 交接，以及运行决定与
   产品开发评审容易混淆。
+- [`WT-TRAVEL-001`](WT-TRAVEL-001/RESULT.md)：第二次定点走查；已在
+  Content 开始前冻结 `MaterialBundle`，完成唯一一次运行态
+  `Human Decision`、模拟 Gateway、Operations 和下一轮 Planning，没有
+  外部副作用。该证据关闭了首次走查发现的交接缺口。
