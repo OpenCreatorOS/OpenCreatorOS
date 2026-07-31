@@ -26,7 +26,9 @@
 
 ## V1-P1：中性实例手工闭环
 
-状态：**进行中**。技术 Walking Skeleton 已完成；真实人工业务走查尚未完成。
+状态：**进行中，进入收口修正**。技术 Walking Skeleton 和首次真实参与者
+中性走查已完成；走查发现 Content 前缺少确定 `MaterialBundle` 交接，
+需要修正并验证后再关闭 V1-P1。
 
 选择一个与 OpenCreatorOS 自身无关的测试自媒体，手工完成：
 
@@ -57,9 +59,20 @@
 - [`v1/test/`](../../v1/test/)：正常回放、跨实例、断裂引用、过期/错版本授权、真实副作用和无写入反例；
 - `npm run demo:v1:neutral`：可重复的确定性回放入口。
 
-这些证据只证明 Agent 预制的中性记录能够通过固定验收工具。虚构编辑身份、
+首次真实参与者走查证据：
+
+- [`v1/walkthroughs/WT-DESK-001/WORKLOG.md`](../../v1/walkthroughs/WT-DESK-001/WORKLOG.md)：Planning、Content、真实 Human Decision、模拟 Gateway、Operations 和下一轮 Planning 的实际时间线；
+- [`v1/walkthroughs/WT-DESK-001/DECISION.md`](../../v1/walkthroughs/WT-DESK-001/DECISION.md)：真实参与者对确定内容包作出的 `approve_simulation_only`；
+- [`v1/walkthroughs/WT-DESK-001/RESULT.md`](../../v1/walkthroughs/WT-DESK-001/RESULT.md)：产品开发复盘、契约保留/修改结论和明确不泛化的夹具细节；
+- [`v1/walkthroughs/README.md`](../../v1/walkthroughs/README.md)：修正后的走查顺序与运行/开发责任边界。
+
+预制夹具仍只证明 Agent 构造的记录能够通过固定验收工具。虚构编辑身份、
 模拟回执和模拟信号不能被称为真实人工审核、真实业务闭环、真实发布或真实
-运营反馈；也不能用技术校验器替代对实际流程卡点的观察。
+运营反馈。首次真实走查证明人能参与确定范围的模拟闭环，但不证明内容效果
+或真实运营反馈。
+
+走查暴露了两个产品结论：`MaterialBundle` 必须在 Content 开始前冻结；
+运行时 `Human Decision` 不能被复用于产品开发复盘或里程碑审批。
 
 ## V1-P2：接入第一个真实设计伙伴
 
@@ -96,12 +109,12 @@ PlatformSignal
 
 ## 当前产品下一步
 
-当前继续完成 V1-P1，不进入 V1-P2：
+当前只收口 V1-P1，不进入 V1-P2：
 
-1. 评审并固定当前中性夹具与只读校验器，作为技术走查候选；
-2. 让真实参与者在不接真实平台的前提下，按同一中性场景实际完成 Planning、Content、Decision、模拟 Gateway、Operations 和下一轮 Planning；
-3. 记录每次交接的输入、输出、耗时、歧义、等待和人工介入，不用预制结果代替过程；
-4. 根据真实走查删减或修正夹具中被证明不必要的细节，再关闭 V1-P1；
+1. 固定首次真实走查证据，不事后补写本轮缺失的 `MaterialBundle`；
+2. 下一次目标走查必须在 Content 开始前形成只读、带哈希的 `MaterialBundle`；
+3. 下一次若自然出现 `revise` 或 `defer`，记录其信息需求；不为了覆盖分支伪造人的决定；
+4. 验证修正后的交接顺序后关闭 V1-P1；
 5. 关闭 V1-P1 后，才由真实设计伙伴通过 Adoption Decision 决定是否进入 V1-P2。
 
-在 V1-P1 真实走查和后续 Adoption Decision 之前，不读取 OpenCreatorOS 自有实例、不启动真实平台、自动发布、数据仓库或完整编排系统。
+在 V1-P1 收口和后续 Adoption Decision 之前，不读取 OpenCreatorOS 自有实例、不启动真实平台、自动发布、数据仓库或完整编排系统。
