@@ -1,135 +1,137 @@
-# 产品路线图：先验证通用闭环，再自动化瓶颈
+# 产品路线图：先完成窄闭环，再逐步产品化
 
-> 状态：**CURRENT_PRODUCT_DIRECTION**。本路线图描述产品验证顺序，不描述任何具体自媒体的内容排期。默认 CLI 仍是 v0 legacy 原型；独立 v1 入口只实现 V1-P1 的中性夹具契约回放。
+> 状态：**CURRENT_PRODUCT_DIRECTION**。本路线图只描述公共产品能力顺序，
+> 不描述具体自媒体的内容排期，也不授权任何实例动作。
+
+## 当前总目标
+
+先让公共产品真正完成一条端到端闭环：
+
+```text
+Planning
+→ Content
+→ 一个 Platform Gateway
+→ Operations
+→ 下一份 ContentBrief
+```
+
+第一条闭环可以只支持：
+
+- OpenCreatorOS 自有实例；
+- 一种主要内容形式；
+- 一个确定平台；
+- 一套本地运行方式；
+- 大量人工步骤和局部硬编码。
+
+通用性、扩展性、多实例、多平台和自动化率不是初期完成条件。产品只有在闭环
+跑起来以后，才根据真实重复问题逐步重构。
 
 ## 路线图原则
 
-- 每个阶段验证一个端到端产品结果，不按文档、数据库或服务数量推进；
-- 中性实例先于 OpenCreatorOS 自有实例，防止自举逻辑进入通用核心；
-- 实例可以手工执行模块步骤，自动化程度不改变业务契约；
-- 产品阶段完成不授权任何实例发布、付费、登录或外发数据；
-- 产品能力必须经过确定代码、测试和发布提交才能称为已实现。
+- 阶段按业务交接推进，不按对象、数据库、接口或服务数量推进；
+- 只有阻塞下一次交接的细节才进入当前实现；
+- 手工步骤可以保留，人和 Agent 实际完成什么必须可见；
+- 公共产品不读取或复制实例私有数据；
+- 产品阶段完成不授权实例发布、登录、付费或外发数据；
+- 当前实现可以不通用，但不能把私有素材和账号状态写进公共仓库。
 
-## V1-P0：固定产品边界
+## P0：边界和最小契约
 
-状态：**已完成（2026-07-30）**。
+状态：**已完成（2026-07-31）**。
 
-目标：
+已经完成：
 
-- 固定 Planning、Content、Operations、Platform Gateway 和 Human Decision；
-- 固定 `MediaInstance` 隔离；
-- 固定 `ContentBrief`、`MaterialBundle`、`OperationStrategy`；
-- 固定平台命令/回执和人工决定协议；
-- 用中性实例和跨实例反例检查依赖方向。
+- Planning、Content、Platform Gateway、Operations 和 Human Decision 的责任边界；
+- `MediaInstance` 隔离和最小对象引用；
+- 中性 V1-P1 手工走查；
+- 第一个真实设计伙伴 V1-P2 只读接入；
+- 公共产品与私有实例的仓库、采用和公开边界。
 
-公共 `v1/` 现在包含统一对象标识、版本引用、实例隔离、人工授权和模拟平台边界的最小实现与反例测试。它仍只是契约校验，不是自动化模块。
+历史证据见 [`v1/`](../../v1/)、[`V1-P2-RESULT.md`](V1-P2-RESULT.md)。
+这些结果只说明闭环边界可用，不表示业务模块已经实现。
 
-## V1-P1：中性实例手工闭环
+## P1：Content 窄版 MVP
 
-状态：**已完成（2026-07-31）**。技术 Walking Skeleton、首次真实参与者
-中性走查和 `MaterialBundle` 前置修正走查均已完成。
+状态：**当前阶段**。
 
-选择一个与 OpenCreatorOS 自身无关的测试自媒体，手工完成：
+只围绕一种主要内容形式，实现：
 
 ```text
-内容大纲 + 当前进度 + OperationStrategy
-→ ContentBrief
-→ MaterialBundle + Content
-→ ContentArtifact / PublishPackage
-→ 模拟 PlatformReceipt / PlatformSignal
-→ OperationStrategy
-→ 下一份 ContentBrief
+ContentBrief + MaterialBundle
+→ 内容草稿
+→ 人工修改与确认
+→ PublishPackage
 ```
 
 完成条件：
 
-- 全链路携带同一个 `media_instance_id`；
-- 不读取 OpenCreatorOS 项目目录、commit 或自有账号数据；
-- 人工决定绑定确定对象版本、内容摘要和范围；
-- 形成一份可重复的手工运行记录；
-- 至少一名真实参与者实际阅读 `DecisionRequest`、作出决定，并记录歧义、等待与介入点；
-- 不执行真实平台副作用。
+- 能用真实实例素材稳定形成可发布内容；
+- 人可以修改、拒绝或停止；
+- 最终发布包能交给下一阶段；
+- 产物可以追溯到确定 Brief 和素材；
+- 不要求支持所有内容类型或外部创作者。
 
-当前已完成的技术子项：
+素材覆盖检查、模板抽象和复杂生成策略只有在阻塞这条链时才实现。
 
-- [`v1/examples/neutral-garden/manual-run.json`](../../v1/examples/neutral-garden/manual-run.json)：14 个确定版本对象和七步预制交接；
-- [`v1/examples/neutral-garden/RUN.md`](../../v1/examples/neutral-garden/RUN.md)：夹具构造方式、事实边界和技术卡点；
-- [`v1/manual-run.js`](../../v1/manual-run.js)：只读契约、文件哈希、内容/决定摘要、授权与零副作用校验；
-- [`v1/test/`](../../v1/test/)：正常回放、跨实例、断裂引用、过期/错版本授权、真实副作用和无写入反例；
-- `npm run demo:v1:neutral`：可重复的确定性回放入口。
+## P2：单平台交付 MVP
 
-真实参与者走查证据：
-
-- [`v1/walkthroughs/WT-DESK-001/WORKLOG.md`](../../v1/walkthroughs/WT-DESK-001/WORKLOG.md)：Planning、Content、真实 Human Decision、模拟 Gateway、Operations 和下一轮 Planning 的实际时间线；
-- [`v1/walkthroughs/WT-DESK-001/DECISION.md`](../../v1/walkthroughs/WT-DESK-001/DECISION.md)：真实参与者对确定内容包作出的 `approve_simulation_only`；
-- [`v1/walkthroughs/WT-DESK-001/RESULT.md`](../../v1/walkthroughs/WT-DESK-001/RESULT.md)：产品开发复盘、契约保留/修改结论和明确不泛化的夹具细节；
-- [`v1/walkthroughs/WT-TRAVEL-001/MATERIAL_BUNDLE.md`](../../v1/walkthroughs/WT-TRAVEL-001/MATERIAL_BUNDLE.md)：在 Content 开始前冻结的只读素材包、版本和文件哈希；
-- [`v1/walkthroughs/WT-TRAVEL-001/DECISION.md`](../../v1/walkthroughs/WT-TRAVEL-001/DECISION.md)：真实参与者对绑定素材包与内容包的本地模拟决定；
-- [`v1/walkthroughs/WT-TRAVEL-001/RESULT.md`](../../v1/walkthroughs/WT-TRAVEL-001/RESULT.md)：修正顺序验证、空理由原样记录和 V1-P1 出口判断；
-- [`v1/walkthroughs/README.md`](../../v1/walkthroughs/README.md)：修正后的走查顺序与运行/开发责任边界。
-
-预制夹具仍只证明 Agent 构造的记录能够通过固定验收工具。虚构编辑身份、
-模拟回执和模拟信号不能被称为真实人工审核、真实业务闭环、真实发布或真实
-运营反馈。两次真实走查证明人能参与确定范围的模拟闭环，并验证
-`ContentBrief → MaterialBundle → Content` 顺序，但不证明内容效果或真实
-运营反馈。
-
-V1-P1 固定两个产品结论：`MaterialBundle` 必须在 Content 开始前冻结；
-运行时 `Human Decision` 不能被复用于产品开发复盘或里程碑审批。具体主题、
-模拟指标、对象数量和空理由处理不自动升级为通用契约。
-
-## V1-P2：接入第一个真实设计伙伴
-
-状态：**已完成（2026-07-31）**。第一个真实设计伙伴已在私有实例中独立采用
-V1-P1 基线，通过白名单只读适配器提供标准 `MaterialBundle`，并完成包含真实
-Human Decision 和模拟 Gateway 的手工闭环。公开结论见
-[`V1-P2-RESULT.md`](V1-P2-RESULT.md)。
-
-以 V1-P1 真实走查确认的最小对象关系为基线，由 OpenCreatorOS 自有实例自行决定是否采用产品版本，并通过只读项目素材适配器提供 `MaterialBundle`。固定夹具中的对象数量、步骤、actor 和 `mock_feed` 细节不自动成为通用契约。
-
-产品完成条件：
-
-- 不为自有实例添加核心分支；
-- 通用 Content 不知道素材来自产品开发过程；
-- 私有状态、素材和公开代码保持仓库隔离；
-- 实例可以拒绝或推迟升级。
-
-本轮没有把设计伙伴的私有素材、内容正文、运行对象或仓库路径复制到公共仓库，
-也没有执行真实平台副作用。V1-P2 完成不表示内容有效、五模块已自动化或
-适配器适用于所有素材源。
-
-## V1-P3：自动化一个真实瓶颈
-
-状态：**候选；尚未选定自动化对象**。
-
-比较 V1-P1 和 V1-P2 的人工过程，只选择一个重复、成本明确的步骤自动化。没有重复证据的步骤继续手工完成。
-
-## V1-P4：接入一个真实平台
-
-只实现一个平台的最小发布、回执和必要信号读取。身份、账号、首批发布、敏感互动和异常处理继续由实例获得人工决定。
-
-## V1-P5：数据运营闭环
-
-在已经获得真实、可解释的平台数据后，实现：
+只接一个平台，完成：
 
 ```text
-PlatformSignal
-→ Operations 分析
-→ OperationStrategy
-→ Planning
-→ 下一份 ContentBrief
+PublishPackage
+→ Human Decision
+→ 发布
+→ PlatformReceipt
 ```
+
+第一版可以由人完成登录、上传或最终点击，系统只需要把确定内容包、授权和真实
+回执连起来。不以全自动发布、多账号或失败编排为目标。
+
+## P3：真实数据与 Operations MVP
+
+只处理第一个平台实际能稳定获得的少量数据：
+
+```text
+PlatformReceipt + PlatformSignal
+→ 简单分析
+→ OperationStrategy
+```
+
+第一版可以手工导入数据、手工解释结果。不先建设数据仓库、通用指标平台或复杂
+评分模型。
+
+## P4：Planning 回接，完成第一条产品闭环
+
+使用内容大纲、当前进度和真实 `OperationStrategy` 形成下一份
+`ContentBrief`。
+
+当 P1–P4 在一个真实实例中连续完成时，公共产品的第一条端到端闭环完成。
+此时仍可以有大量人工步骤，也不代表系统已经通用或可规模化。
+
+## P5：重复运行、自动化和泛化
+
+闭环完成后再按真实证据选择工作：
+
+1. 修复最常出现的失败；
+2. 自动化重复且成本明确的人工步骤；
+3. 提高内容质量和运行稳定性；
+4. 用中性实例移除不必要的自有实例耦合；
+5. 再考虑第二个平台、第二个实例和更复杂部署。
+
+每次只优化一个已观察问题，不预建完整架构。
+
+## 明确延后
+
+- 第二个设计伙伴和多租户；
+- 多平台统一抽象；
+- 完整数据库 ER、消息队列和微服务；
+- 通用插件、规则引擎和工作流编排；
+- 为未知规模设计的权限、部署和扩容体系；
+- 不能直接推动 P1–P4 当前交接的局部工具。
 
 ## 当前产品下一步
 
-V1-P2 已收口，但当前证据不足以选择 V1-P3 的自动化对象：
+只推进 P1 Content 窄版 MVP。
 
-1. 保持 `opencreatoros-v1` 为中性只读契约回放，不加入设计伙伴分支；
-2. 再运行一次采用相同边界的真实实例流程，或接入第二个设计伙伴；
-3. 只记录人工步骤的次数、耗时、失败和介入点，不提前扩展对象模型；
-4. 比较 V1-P1、V1-P2 和新增运行证据，只选择一个重复且成本明确的瓶颈；
-5. 在没有重复证据前，Planning、Content、Operations 和 Human Decision
-   继续允许手工执行。
-
-无论后续选择哪个瓶颈，都不自动启动真实平台、自动发布、数据仓库或完整编排
-系统；设计伙伴仍需对产品采用、素材范围和运行内容分别作出自己的决定。
+在 P1 能稳定输出真实 PublishPackage 之前，不把 P2–P5 的细节变成当前开发
+门槛。私有自媒体可以继续手工制作和发布，不需要等待公共产品。

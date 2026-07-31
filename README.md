@@ -15,7 +15,8 @@ OpenCreatorOS 是一个开源、可审计的 AI 创作者运营系统实验。�
 当前产品方向已经与 v0 发布实现分开：
 
 - [当前产品战略](docs/product/STRATEGY.md)：定义未来产品为谁服务、解决什么问题；
-- [当前产品路线图](docs/product/ROADMAP.md)：记录 V1-P2 的完成边界和 V1-P3 证据要求；
+- [当前产品路线图](docs/product/ROADMAP.md)：先完成 Content、单平台、真实数据和
+  Planning 回接组成的窄闭环，再逐步自动化和泛化；
 - [V1-P1 中性验证](v1/README.md)：固定验收夹具、只读回放和两次真实参与者走查证据；
 - [V1-P2 公开验证结论](docs/product/V1-P2-RESULT.md)：第一个真实设计伙伴的去敏
   只读接入结果，不包含私有素材或运行对象；
